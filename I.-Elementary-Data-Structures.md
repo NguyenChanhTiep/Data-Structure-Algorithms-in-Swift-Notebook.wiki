@@ -35,3 +35,8 @@ extension Stack: ExpressibleByArrayLiteral {
     }
 }
 ```
+
+Apply to:
+* Navigation, push, pop
+* Quote ""
+* Undo feature
