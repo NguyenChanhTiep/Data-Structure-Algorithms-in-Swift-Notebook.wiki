@@ -313,9 +313,8 @@ public struct QueueArray<T>: Queue {
 | Space Complexity | O(n)         | O(n)       |
 
 ### Doubly linked list implementation
-“A doubly linked list is simply a linked list in which nodes also contain a reference to the previous node.”
+- A doubly linked list is simply a linked list in which nodes also contain a reference to the previous node.
 
-Excerpt From: By Matthijs Hollemans. “Data Structures & Algorithms in Swift.” Apple Books. 
 ``` swift
 public class Node<T> {
   public var value: T
@@ -423,8 +422,147 @@ Weakness:
 
 
 ### Ring buffer implementation
+- A ring buffer, also known as a **circular buffer**, is a fixed-size array. This data structure strategically wraps around to the beginning when there are no more items to remove at the end.
+
+```swift
+public struct RingBuffer<T> {
+  
+  private var array: [T?]
+  private var readIndex = 0
+  private var writeIndex = 0
+  
+  public init(count: Int) {
+    array = Array<T?>(repeating: nil, count: count)
+  }
+  
+  public var first: T? {
+    array[readIndex]
+  }
+  
+  public mutating func write(_ element: T) -> Bool {
+    if !isFull {
+      array[writeIndex % array.count] = element
+      writeIndex += 1
+      return true
+    } else {
+      return false
+    }
+  }
+  
+  public mutating func read() -> T? {
+    if !isEmpty {
+      let element = array[readIndex % array.count]
+      readIndex += 1
+      return element
+    } else {
+      return nil
+    }
+  }
+  
+  private var availableSpaceForReading: Int {
+    writeIndex - readIndex
+  }
+  
+  public var isEmpty: Bool {
+    availableSpaceForReading == 0
+  }
+  
+  private var availableSpaceForWriting: Int {
+    array.count - availableSpaceForReading
+  }
+  
+  public var isFull: Bool {
+    availableSpaceForWriting == 0
+  }
+}
+```
+```swift
+public struct QueueRingBuffer<T>: Queue {
+
+    private var ringBuffer: RingBuffer<T>
+
+    public init(count: Int) {
+        ringBuffer = RingBuffer<T>(count: count)
+    }
+
+    public mutating func enqueue(_ element: T) -> Bool {
+        ringBuffer.write(element)
+    }
+
+    public mutating func dequeue() -> T? {
+        ringBuffer.read()
+    }
+
+    public var isEmpty: Bool {
+        ringBuffer.isEmpty
+    }
+
+    public var peek: T? {
+        ringBuffer.first
+    }
+}
+```
+
 | Operations       | Average case | Worst case |
 | :--------------: | :----------: | :--------: |
 | enqueue          | O(1)         | O(1)       |
 | dequeue          | O(1)         | O(1)       |
 | Space Complexity | O(n)         | O(n)       |
+
+The ring-buffer-based queue has the same time complexity for enqueue and dequeue as the linked-list implementation. 
+
+The only difference is the space complexity. The ring buffer has a fixed size, which means that enqueue can fail.
+
+### Double-stack implementation
+- The idea behind using two stacks is simple. Whenever you enqueue an element, it goes in the right stack.
+- When you need to dequeue an element, you reverse the right stack and place it in the left stack so that you can retrieve the elements using FIFO order.
+
+```swift
+public struct QueueStack<T>: Queue {
+
+    private var leftStack: [T] = []
+    private var rightStack: [T] = []
+
+    init() {}
+
+    public mutating func enqueue(_ element: T) -> Bool {
+        rightStack.append(element)
+        return true
+    }
+
+    public mutating func dequeue() -> T? {
+        if leftStack.isEmpty {
+            leftStack = rightStack.reversed()
+            rightStack.removeAll()
+        }
+        return leftStack.popLast()
+    }
+
+    public var isEmpty: Bool {
+        leftStack.isEmpty && rightStack.isEmpty
+    }
+
+    public var peek: T? {
+        !leftStack.isEmpty ? leftStack.last : rightStack.first
+    }
+}
+```
+
+| Operations       | Average case | Worst case |
+| :--------------: | :----------: | :--------: |
+| enqueue          | O(1)         | O(n)       |
+| dequeue          | O(1)         | O(n)       |
+| Space Complexity | O(n)         | O(n)       |
+
+Note:
+- Worst case performance is O(n) when the right queue needs to be reversed or runs out of capacity. Running out of capacity doesn’t happen very often thanks to the fact that Swift doubles it every time it happens.
+- Finally, it beats the linked list in terms of spacial locality. This is because array elements are next to each other in memory blocks. So a large number of elements will be loaded in a cache on first access. Even though arrays require O(n), for simple copy operations it is a very fast O(n) happening close to memory bandwidth.
+- A linked list wherein the elements aren’t in contiguous blocks of memory. This non-locality could lead to more cache misses, which will increase access time.
+## Overall
+- Queue takes a **FIFO** strategy, an element added first must also be removed first.
+- **Enqueue** inserts an element to the back of the queue.
+- **Dequeue** removes the element at the front of the queue.
+- Elements in an array are laid out in contiguous memory blocks, whereas elements in a linked list are more scattered with potential for cache misses.
+- Ring-buffer-queue based implementation is good for queues with a fixed size.
+- Compared to other data structures, leveraging two stacks improves the dequeue(_:) time complexity to amortized O(1) operation.
+- Double-stack implementation beats out Linked-list in terms of spacial locality.
