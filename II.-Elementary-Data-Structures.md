@@ -566,3 +566,15 @@ Note:
 - Ring-buffer-queue based implementation is good for queues with a fixed size.
 - Compared to other data structures, leveraging two stacks improves the dequeue(_:) time complexity to amortized O(1) operation.
 - Double-stack implementation beats out Linked-list in terms of spacial locality.
+
+## Example:
+In Real-life:
+- A car wash
+- A ticket line
+- An escalator
+
+In computing:
+- Request network buffer (limit request in a time)
+- Send messages
+- Printer queue 
+ 
