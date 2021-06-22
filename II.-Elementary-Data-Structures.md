@@ -39,7 +39,8 @@ extension Stack: ExpressibleByArrayLiteral {
 Apply to:
 * Navigation, push, pop
 * Quote ""
-* Undo feature
+* Back/Forward stacks on browsers
+* Undo/Redo stacks in Excel or Word
 
 # Linked List
 ```swift
