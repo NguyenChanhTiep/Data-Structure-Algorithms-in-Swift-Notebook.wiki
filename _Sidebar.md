@@ -1,8 +1,11 @@
-# Overview
+# 1. Overview
  [Complexity](I.-Complexity)
-# Elementary Data Structures
+
+# 2. Elementary Data Structures
  [Stack](Stack)
 
  [Linked List](Linked-List)
 
  [Queue](Queue)
+
+# 3. Trees
