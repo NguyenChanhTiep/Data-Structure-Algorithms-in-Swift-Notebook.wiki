@@ -54,7 +54,35 @@ Similar to insertion, removing an element in an array also triggers a shuffling 
 Removing elements is a little more tricky, as there are a few different scenarios you need to handle.
 
 **Case 1: Leaf node**
+
 Removing a leaf node is straightforward; simply detach the leaf node.
+
+![Screen Shot 2021-07-18 at 11 48 12 AM](https://user-images.githubusercontent.com/34368022/126056120-deb291a7-b0f1-4958-a444-bfdc926e2cd8.png)
+
+For non-leaf nodes, however, there are extra steps you must take.
+
+**Case 2: Nodes with one child**
+
+When removing nodes with one child, you’ll need to reconnect that one child with the rest of the tree:
+
+![Screen Shot 2021-07-18 at 11 49 29 AM](https://user-images.githubusercontent.com/34368022/126056135-1b9e0e92-f5c1-4f7a-9bcc-9b144419763f.png)
+
+**Case 3: Nodes with two children**
+Assume that you have the following tree and that you want to remove the value 25:
+
+![Screen Shot 2021-07-18 at 11 51 27 AM](https://user-images.githubusercontent.com/34368022/126056169-b5eeb9b0-05c8-478e-9199-3b3cee803450.png)
+
+![Screen Shot 2021-07-18 at 11 52 29 AM](https://user-images.githubusercontent.com/34368022/126056195-ed7bf6a0-91aa-4551-b6c5-42720885aae6.png)
+
+You have two child nodes (12 and 37) to reconnect, but the parent node only has space for one child. To solve this problem, you’ll implement a clever workaround by performing a swap.
+When removing a node with two children, replace the node you removed with smallest node in its right subtree. Based on the rules of the BST, this is the leftmost node of the right subtree:
+
+![Screen Shot 2021-07-18 at 11 53 20 AM](https://user-images.githubusercontent.com/34368022/126056214-e111fec4-5708-4f35-a0ab-19d78b792adb.png)
+
+It’s important to note that this produces a valid binary search tree. Because the new node was the smallest node in the right subtree, all nodes in the right subtree will still be greater than or equal to the new node. And because the new node came from the right subtree, all nodes in the left subtree will be less than the new node.
+After performing the swap, you can simply remove the value you copied, which is just a leaf node.
+
+![Screen Shot 2021-07-18 at 11 54 10 AM](https://user-images.githubusercontent.com/34368022/126056231-6b8e6827-63e0-4ab0-aaef-3b34fe99d82a.png)
 
 # Implement:
 ``` swift
