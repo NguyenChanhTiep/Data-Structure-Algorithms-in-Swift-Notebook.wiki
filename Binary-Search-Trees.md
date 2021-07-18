@@ -18,7 +18,19 @@ To illustrate the power of using a BST, you’ll look at some common operations 
 Consider the following two collections:
 ![Screen Shot 2021-07-18 at 11 22 05 AM](https://user-images.githubusercontent.com/34368022/126055611-ebb1c098-d237-4d85-bfe7-434002affd71.png)
 
-**Lookup**
+### Lookup
+There’s only one way to do element lookups for an unsorted array. You need to check every element in the array from the start:
 
+![Screen Shot 2021-07-18 at 11 32 33 AM](https://user-images.githubusercontent.com/34368022/126055800-e1d8f6e7-aa5c-42ea-81e0-d89e947c56f8.png)
 
+That’s why array.contains(_:) is an O(n) operation.
 
+This is not the case for binary search trees:
+
+![Screen Shot 2021-07-18 at 11 31 27 AM](https://user-images.githubusercontent.com/34368022/126055783-c18cd030-59e6-422c-88e6-b9c5a39b2da7.png)
+
+Every time the search algorithm visits a node in the BST, it can safely make these two assumptions:
+- If the search value is less than the current value, it must be in the left subtree.
+- If the search value value is greater than the current value, it must be in the right subtree.
+
+By leveraging the rules of the BST, you can avoid unnecessary checks and cut the search space in half every time you make a decision. That’s why element lookup in a BST is an O(log n) operation.
