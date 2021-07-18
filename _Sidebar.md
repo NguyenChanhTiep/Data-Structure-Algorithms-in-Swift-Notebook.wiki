@@ -9,3 +9,8 @@
  [Queue](Queue)
 
 # III. Trees
+ [Tree](Tree)
+
+ [Binary Tree](Binary-Tree)
+
+ [Binary Search Trees](Binary-Search-Trees)
