@@ -1,5 +1,4 @@
-![ehlo](https://assets.alexandria.raywenderlich.com/books/alg/images/03e731917c96a3836d7144b50f15027052d4816e63ee0190be8e232d4ff00cfc/original.png)
-
+![Screen Shot 2021-07-18 at 11 57 34 AM](https://user-images.githubusercontent.com/34368022/126056294-df5627dd-195e-473e-89d3-0350979e3e52.png)
 
 ```swift
 public class TreeNode<T> {
